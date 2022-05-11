@@ -61,7 +61,8 @@ After enabled the registry key, the process counter is now available to set in p
 Above screenshot confirms that missing parameter of process is now visible
 
 --------------------------------------_End of Resolution Method 1_-------------------------------------------------
-## Resolutions Method 2:## 
+## **Resolutions Method 2:**## 
+
 If above steps didn’t solve the issue, you will have to rebuild the counter in the following steps which required server reboot: Advisable to perform during downtime.
 
 To rebuild performance counters: 
