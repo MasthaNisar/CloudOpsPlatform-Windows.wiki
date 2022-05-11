@@ -1,9 +1,9 @@
 Welcome to the CloudOpsPlatform-Windows wiki!
 [PerfMon_Counter Issue.docx](https://github.com/MasthaNisar/CloudOpsPlatform-Windows/files/8673729/PerfMon_Counter.Issue.docx)
 
-### ### ### ********Issue Description:********### ### ### 
+### ********Issue Description:********### 
 Application or Monitoring team reporting as, in “perfmon” certain parameter is not enabled, due to discovery getting failed.  (As shown below)
-### ### ## ********Discovery Failure :********### ### ### 
+## ********Discovery Failure :********###
 Affected Application Class : NT_CACHE
 Reason : The performance object ’Cache’ is not loaded or enabled
 Possible Resolution : Enable and load performance object ’Cache’.
@@ -24,17 +24,22 @@ In the below screenshot if you see, process counter is not visible in order to e
 ![image](https://user-images.githubusercontent.com/105395765/167957487-c6c89296-c1f2-4088-87c9-fd65b6185159.png)
  
 
-### ### ### **Resolutions Method 1:**### ### ### 
+### **Resolutions Method 1:**### 
 1.	Open Regedit
 2.	Find the key HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\PerfProc\Performance
 3.	Check the value of ‘Disable Performance Counters’. Any value other than 0 causes the performance counter to be disabled 
 4.	Change the value to 0 and save.
-5.	Open the command prompt as admin – run gpupdate /force
+5.	Open the command prompt as admin – run 
+
+         gpupdate /force
+
 6.	Stop and restart the Performance Logs and Alerts service 
 **if no performance counter running then we are free to restart the service anytime
 (Advisable to restart the service during non-business hours because if the performance jobs which is currently running will gets impacted) 
+
             o	net stop pla
             o	net start pla
+
 (Below screen is for your reference to check the performance counter/jobs that are running)
             
 ![image](https://user-images.githubusercontent.com/105395765/167957784-b4d6cdf2-dcda-4a5c-a2fc-6af41d7f4d77.png)
@@ -56,14 +61,16 @@ After enabled the registry key, the process counter is now available to set in p
 Above screenshot confirms that missing parameter of process is now visible
 
 --------------------------------------_End of Resolution Method 1_-------------------------------------------------
-**_**_**Resolutions Method 2:**_**_**
+## Resolutions Method 2:## 
 If above steps didn’t solve the issue, you will have to rebuild the counter in the following steps which required server reboot: Advisable to perform during downtime.
+
 To rebuild performance counters: 
 
 1.	Rebuild all performance counters
 
        a.	%windir%\system32\lodctr /R
        b.	%windir%\sysWOW64\lodctr /R
+
 
 2.	Resync the counters with Windows Management Instrumentation (WMI):
 
