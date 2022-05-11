@@ -61,17 +61,21 @@ If above steps didn’t solve the issue, you will have to rebuild the counter in
 To rebuild performance counters: 
 
 1.	Rebuild all performance counters
+
        a.	%windir%\system32\lodctr /R
        b.	%windir%\sysWOW64\lodctr /R
 
 2.	Resync the counters with Windows Management Instrumentation (WMI):
+
         %windir%\system32\wbem\winmgmt.exe /resyncperf
 
 3.	Stop and restart the Performance Logs and Alerts service.
+
         o	net stop pla
         o	net start pla
 
 4.	Stop and restart the Windows Management Instrumentation service.
+
         o	net stop winmgmt
         o	net start winmgmt
 
