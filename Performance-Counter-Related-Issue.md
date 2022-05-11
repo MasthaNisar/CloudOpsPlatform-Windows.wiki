@@ -1,9 +1,9 @@
 Welcome to the CloudOpsPlatform-Windows wiki!
 [PerfMon_Counter Issue.docx](https://github.com/MasthaNisar/CloudOpsPlatform-Windows/files/8673729/PerfMon_Counter.Issue.docx)
 
-### ********Issue Description:********### 
+### Issue Description:
 Application or Monitoring team reporting as, in “perfmon” certain parameter is not enabled, due to discovery getting failed.  (As shown below)
-## ********Discovery Failure :********###
+### Discovery Failure :
 Affected Application Class : NT_CACHE
 Reason : The performance object ’Cache’ is not loaded or enabled
 Possible Resolution : Enable and load performance object ’Cache’.
@@ -24,7 +24,7 @@ In the below screenshot if you see, process counter is not visible in order to e
 ![image](https://user-images.githubusercontent.com/105395765/167957487-c6c89296-c1f2-4088-87c9-fd65b6185159.png)
  
 
-### **Resolutions Method 1:**### 
+### Resolutions Method 1:
 1.	Open Regedit
 2.	Find the key HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\PerfProc\Performance
 3.	Check the value of ‘Disable Performance Counters’. Any value other than 0 causes the performance counter to be disabled 
@@ -48,7 +48,7 @@ Which are not running (stopped state)
            
 ![image](https://user-images.githubusercontent.com/105395765/167957848-dc876957-37e2-47a9-9fb2-f653b7d7c7f4.png)
 
-## Validation after Fix applied: ##
+## Validation after Fix applied:
 After enabled the registry key, the process counter is now available to set in perfmon as shown below for quick validation.
 
       
@@ -61,7 +61,7 @@ After enabled the registry key, the process counter is now available to set in p
 Above screenshot confirms that missing parameter of process is now visible
 
 --------------------------------------_End of Resolution Method 1_-------------------------------------------------
-## **Resolutions Method 2:**## 
+## Resolutions Method 2:
 
 If above steps didn’t solve the issue, you will have to rebuild the counter in the following steps which required server reboot: Advisable to perform during downtime.
 
