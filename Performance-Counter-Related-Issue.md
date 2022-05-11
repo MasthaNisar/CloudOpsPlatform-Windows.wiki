@@ -48,7 +48,7 @@ Which are not running (stopped state)
            
 ![image](https://user-images.githubusercontent.com/105395765/167957848-dc876957-37e2-47a9-9fb2-f653b7d7c7f4.png)
 
-## ## ## Validation after Fix applied: ## ## ## 
+## Validation after Fix applied: ##
 After enabled the registry key, the process counter is now available to set in perfmon as shown below for quick validation.
 
       
